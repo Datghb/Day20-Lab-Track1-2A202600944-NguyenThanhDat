@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripPilot Hà Giang — Day 20 Final Deck</title>
+  <style>
+
+    :root{
+      --bg:#eef6ff; --ink:#071326; --muted:#64748b; --line:#d7e3f1;
+      --blue:#0ea5e9; --blue2:#075985; --blue3:#1d4ed8; --green:#16a34a; --amber:#d97706; --red:#dc2626;
+      --card:rgba(255,255,255,.88); --soft:#e9f6ff; --soft2:#f7fbff;
+      --shadow:0 24px 70px rgba(15,23,42,.14); --shadow2:0 12px 36px rgba(15,23,42,.10);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;
+      background:
+        radial-gradient(circle at 9% 8%, rgba(14,165,233,.24), transparent 26%),
+        radial-gradient(circle at 92% 18%, rgba(29,78,216,.18), transparent 28%),
+        linear-gradient(135deg,#f8fbff 0%,#edf6ff 45%,#f7fbff 100%);
+    }
+    .deck{height:100vh;display:grid;grid-template-columns:286px 1fr;}
+    aside{
+      background:linear-gradient(180deg,#071326 0%,#0b223c 72%,#0b3555 100%);border-right:1px solid rgba(255,255,255,.10);padding:24px 18px;overflow:auto;
+      box-shadow:24px 0 60px rgba(2,8,23,.18);position:relative;z-index:2;
+    }
+    aside:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 12%,rgba(14,165,233,.24),transparent 34%);pointer-events:none}
+    .brand{display:flex;gap:13px;align-items:center;margin-bottom:22px;position:relative;z-index:1}
+    .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#38bdf8,#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:950;box-shadow:0 14px 34px rgba(14,165,233,.35)}
+    .brand h1{font-size:18px;margin:0;line-height:1.1;color:#fff;letter-spacing:-.3px}.brand p{font-size:12px;color:#b6c6da;margin:4px 0 0}
+    .toc{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}.toc button{border:1px solid transparent;background:transparent;text-align:left;padding:10px 12px;border-radius:14px;color:#cbd5e1;font-weight:760;font-size:12.5px;cursor:pointer;line-height:1.2;transition:.18s ease}.toc button:hover{background:rgba(255,255,255,.08);color:#fff}.toc button.active{background:rgba(14,165,233,.20);color:#fff;border-color:rgba(125,211,252,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+    main{position:relative;overflow:hidden}
+    main:before{content:"";position:absolute;right:-80px;top:-120px;width:440px;height:440px;background:radial-gradient(circle,rgba(14,165,233,.22),transparent 64%);filter:blur(2px);pointer-events:none}
+    main:after{content:"";position:absolute;left:40px;bottom:46px;width:280px;height:280px;background:radial-gradient(circle,rgba(22,163,74,.12),transparent 62%);pointer-events:none}
+    .slide{height:100vh;padding:50px 68px 82px;display:none;overflow:hidden;position:relative;z-index:1}.slide.active{display:block;animation:fade .28s cubic-bezier(.2,.8,.2,1)}@keyframes fade{from{opacity:.24;transform:translateY(10px) scale(.996)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .slide:before{content:"";position:absolute;inset:30px 34px 70px;border:1px solid rgba(7,19,38,.055);border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.04));box-shadow:0 20px 90px rgba(15,23,42,.04);z-index:-1;pointer-events:none}
+    .kicker{font-size:12px;font-weight:950;color:var(--blue2);letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.22);padding:8px 12px;border-radius:999px}
+    .kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#0ea5e9;box-shadow:0 0 0 4px rgba(14,165,233,.16)}
+    h2{font-size:43px;line-height:1.04;margin:0 0 22px;font-weight:950;letter-spacing:-1.25px;color:#071326} h3{font-size:25px;margin:0 0 13px;letter-spacing:-.45px} p{font-size:19px;line-height:1.52;margin:0;color:#334155}
+    .muted{color:var(--muted)}.big{font-size:24px}.quote{font-size:29px;line-height:1.28;font-weight:920;color:#071326;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,248,255,.94));border:1px solid rgba(14,165,233,.20);border-left:9px solid var(--blue);border-radius:26px;padding:28px 32px;box-shadow:var(--shadow2)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stack{display:flex;flex-direction:column;gap:18px}
+    .card{background:var(--card);backdrop-filter:blur(12px);border:1px solid rgba(203,213,225,.86);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow2);position:relative;overflow:hidden}.card:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.55),transparent 34%);pointer-events:none}.card.soft{background:linear-gradient(135deg,#eff8ff,#fff)}.card.green{background:linear-gradient(135deg,#ecfdf3,#ffffff);border-color:#bbf7d0}.card.amber{background:linear-gradient(135deg,#fff7ed,#ffffff);border-color:#fed7aa}.card.red{background:linear-gradient(135deg,#fff1f2,#ffffff);border-color:#fecdd3}
+    .card h4{font-size:19.5px;margin:0 0 10px;color:var(--blue2);letter-spacing:-.25px}.card p,.card li{font-size:16.4px;line-height:1.48;color:#334155}.card ul{margin:8px 0 0 20px;padding:0}.tag{display:inline-block;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:900;background:#e0f2fe;color:var(--blue2);margin:4px 5px 4px 0;border:1px solid rgba(14,165,233,.18)}.tag.green{background:#dcfce7;color:var(--green);border-color:#bbf7d0}.tag.amber{background:#ffedd5;color:var(--amber);border-color:#fed7aa}.tag.red{background:#fee2e2;color:var(--red);border-color:#fecdd3}
+    table{width:100%;border-collapse:separate;border-spacing:0;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow2)}th,td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15.6px;line-height:1.38}th{background:linear-gradient(135deg,#e0f2fe,#eef7ff);color:var(--blue2);font-size:14.5px;font-weight:950;text-transform:none}tr:last-child td{border-bottom:0}td:first-child{font-weight:760;color:#0f172a}
+    .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.node{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-weight:860;color:#26364a;font-size:15.5px;box-shadow:0 10px 24px rgba(15,23,42,.065)}.arrow{font-size:22px;color:var(--blue);font-weight:950}.node.good{background:#dcfce7;color:var(--green);border-color:#bbf7d0}.node.warn{background:#ffedd5;color:var(--amber);border-color:#fed7aa}.node.core{background:linear-gradient(135deg,#0ea5e9,#075985);color:#fff;border-color:#0ea5e9;box-shadow:0 14px 32px rgba(14,165,233,.28)}
+    .phone{width:292px;height:592px;background:linear-gradient(145deg,#020617,#1e293b);border-radius:44px;padding:12px;margin:auto;box-shadow:0 34px 78px rgba(2,6,23,.28),inset 0 0 0 1px rgba(255,255,255,.12)}.screen{height:100%;background:linear-gradient(180deg,#f8fafc,#eef6ff);border-radius:34px;overflow:hidden;padding:28px 17px}.appbar{font-size:18.5px;font-weight:950;margin:8px 0 18px;letter-spacing:-.35px}.mini{font-size:13.5px!important;line-height:1.35!important}.phone-card{background:#fff;border:1px solid #dbe2ee;border-radius:18px;padding:13px;margin:10px 0;box-shadow:0 8px 18px rgba(15,23,42,.06)}.phone-card h5{font-size:14.5px;margin:0 0 6px}.button{background:linear-gradient(135deg,#0ea5e9,#075985);color:#fff;border-radius:15px;text-align:center;padding:13px;font-weight:900;margin-top:12px;box-shadow:0 12px 26px rgba(14,165,233,.24)}.button.secondary{background:#e2e8f0;color:#334155}.pill{display:inline-block;background:#eef2f7;border:1px solid #d5dde8;border-radius:18px;padding:8px 10px;margin:3px;font-size:12.5px;font-weight:800}.pill.sel{background:#e0f2fe;border-color:#38bdf8;color:#075985}
+    .metric{font-size:27px;font-weight:950;color:var(--blue2);line-height:1.22;letter-spacing:-.55px}.formula{background:linear-gradient(135deg,#071326,#0e2947);color:#e0f2fe;padding:20px 24px;border-radius:23px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;line-height:1.5;box-shadow:var(--shadow2)}
+    .footer{position:absolute;left:0;right:0;bottom:0;height:58px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-top:1px solid rgba(203,213,225,.78);display:flex;align-items:center;justify-content:space-between;padding:0 26px;z-index:5}.footer button{border:1px solid rgba(14,165,233,.20);border-radius:14px;background:#eaf7ff;color:var(--blue2);font-weight:900;padding:10px 14px;cursor:pointer;box-shadow:0 8px 18px rgba(14,165,233,.08)}.footer button:hover{background:#dff2ff}.footer .count{font-weight:950;color:#334155}
+    .note{border-left:6px solid var(--green);background:linear-gradient(135deg,#ecfdf3,#fff);padding:18px;border-radius:18px;font-size:19px;color:#14532d;box-shadow:var(--shadow2)}.small{font-size:14px!important}.center{display:flex;align-items:center;justify-content:center;height:75vh;text-align:center}.title-main{font-size:63px;letter-spacing:-2px;background:linear-gradient(135deg,#071326,#075985 68%,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent}.subtitle{font-size:25px;color:#475569;max-width:920px;margin:0 auto}.section-label{font-size:17px;color:var(--blue2);font-weight:950;text-transform:uppercase;letter-spacing:.12em;display:inline-block;background:#e0f2fe;border:1px solid rgba(14,165,233,.20);padding:9px 14px;border-radius:999px;margin-bottom:14px}
+    @media(max-width:1100px){.deck{grid-template-columns:1fr}aside{display:none}.slide{padding:34px 30px 78px;overflow:auto}h2{font-size:34px}.grid2,.grid3,.grid4{grid-template-columns:1fr}.phone{display:none}.slide:before{display:none}}
+
+  </style>
+</head>
+<body>
+<div class="deck">
+  <aside>
+    <div class="brand"><div class="logo">TP</div><div><h1>TripPilot Hà Giang</h1><p>Day 20 · Retention & Habit Loop</p></div></div>
+    <div class="toc" id="toc"></div>
+  </aside>
+  <main id="slides">
+
+<section class="slide active" data-title="00 · Title">
+  <div class="center">
+    <div>
+      <div class="section-label">Day 20 Lab</div>
+      <h2 class="title-main">TripPilot Hà Giang</h2>
+      <p class="subtitle">Retention, Engagement & Habit Loop — phiên bản đã chia nhỏ prototype Day 18 và phần phân tích Day 20 thành các slide riêng, dễ trình bày hơn.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Overview">
+  <div class="kicker">00 — Prototype Day 18</div>
+  <h2>Prototype được đặt ở đầu deck</h2>
+  <div class="grid2">
+    <div class="card soft">
+      <h4>TripPilot Hà Giang</h4>
+      <p>AI Travel Companion hỗ trợ người dùng lập lịch trình Hà Giang 3 ngày 2 đêm với trọng tâm: an toàn đường đèo, dữ liệu không chắc chắn và quyền kiểm soát của người dùng.</p>
+    </div>
+    <div class="card green">
+      <h4>Vai trò của phần 00</h4>
+      <p>Cho giảng viên thấy nhóm đã có prototype Day 18 thật, sau đó Day 20 mới audit flow, chọn core action, retention metric, habit loop và tracking event.</p>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:30px">
+    <span class="node">Landing</span><span class="arrow">→</span><span class="node">Onboarding</span><span class="arrow">→</span><span class="node">Setup</span><span class="arrow">→</span><span class="node">Homestay</span><span class="arrow">→</span><span class="node">Recovery</span><span class="arrow">→</span><span class="node">Safety</span>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Screen 1">
+  <div class="kicker">00 — Prototype screen</div>
+  <h2>Onboarding: đặt kỳ vọng với AI</h2>
+  <div class="grid2">
+    <div class="phone"><div class="screen">
+      <div class="appbar">👋 Tôi là TripPilot</div>
+      <div class="phone-card" style="border-left:5px solid var(--green)"><h5>AI có thể hỗ trợ</h5><p class="mini">Đề xuất cung đường, so sánh homestay, ước tính thời gian đệm an toàn.</p></div>
+      <div class="phone-card" style="border-left:5px solid var(--red)"><h5>AI không thể làm</h5><p class="mini">Không cam kết giá 100%, không tự thanh toán, không thay xác nhận của chủ homestay.</p></div>
+      <div class="phone-card"><h5>Quyền kiểm soát</h5><p class="mini">User có thể bỏ qua, kiểm chứng, hoàn tác và quyết định cuối cùng.</p></div>
+      <div class="button">Tôi đã hiểu, tiếp tục</div>
+    </div></div>
+    <div class="stack">
+      <div class="card"><h4>Mục đích</h4><p>Giảm hiểu nhầm về năng lực AI trước khi user dùng sản phẩm.</p></div>
+      <div class="card"><h4>Điểm mạnh</h4><p>Phù hợp với sản phẩm có rủi ro thật: đường đèo, dữ liệu homestay/quán ăn, đặt phòng.</p></div>
+      <div class="card amber"><h4>Điểm cần tối ưu Day 20</h4><p>Giữ thông điệp an toàn nhưng rút gọn, tránh làm Time to Value quá dài.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Screen 2">
+  <div class="kicker">00 — Prototype screen</div>
+  <h2>Minimum setup: chỉ hỏi 3 biến quan trọng</h2>
+  <div class="grid2">
+    <div class="phone"><div class="screen">
+      <div class="appbar">Cấu hình cá nhân hóa</div>
+      <div class="phone-card"><h5>1. Bạn đi cùng ai?</h5><span class="pill">Một mình</span><span class="pill sel">Bạn bè phượt</span><span class="pill">Cặp đôi</span></div>
+      <div class="phone-card"><h5>2. Ngân sách?</h5><span class="pill">Tiết kiệm</span><span class="pill sel">Vừa phải</span><span class="pill">Thoải mái</span></div>
+      <div class="phone-card"><h5>3. Phong cách?</h5><span class="pill">Thư thả</span><span class="pill sel">Săn ảnh</span><span class="pill">Mạo hiểm</span></div>
+      <div class="button">Khởi tạo kế hoạch</div><div class="button secondary">Tạo nhanh với giả định hệ thống</div>
+    </div></div>
+    <div class="card soft">
+      <h4>Vì sao setup này tốt?</h4>
+      <ul>
+        <li>Đủ dữ liệu để cá nhân hóa lịch trình.</li>
+        <li>Không bắt user nhập form dài.</li>
+        <li>Có lựa chọn tạo nhanh bằng giả định an toàn.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Screen 3">
+  <div class="kicker">00 — Prototype screen</div>
+  <h2>Explainability: AI giải thích vì sao đề xuất</h2>
+  <div class="grid2">
+    <div class="phone"><div class="screen">
+      <div class="appbar">Đề xuất lưu trú</div>
+      <div class="phone-card" style="background:#eef6fc"><h5>🔍 Vì sao Option B?</h5><p class="mini">Ưu tiên gần trung tâm Đồng Văn để giảm rủi ro lái xe đường đèo ban đêm.</p><p class="mini"><b>Trọng số:</b> Tiện đường 45% · Giá 30% · View 25%</p></div>
+      <div class="phone-card" style="border:2px solid var(--blue)"><h5>Option B — Homestay trung tâm</h5><p class="mini">€22/đêm · thuận tiện ăn tối · 4.3⭐</p></div>
+      <div class="button">Chốt điểm lưu trú</div>
+    </div></div>
+    <div class="stack"><div class="card"><h4>Giá trị</h4><p>User hiểu lý do AI đề xuất, không bị cảm giác “black-box”.</p></div><div class="card amber"><h4>Day 20 insight</h4><p>Explainability chi tiết nên xuất hiện sau khi user đã thấy full itinerary để giảm friction.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Screen 4">
+  <div class="kicker">00 — Prototype screen</div>
+  <h2>Recovery: lịch trình quá dày được sửa ngay</h2>
+  <div class="grid2">
+    <div class="phone"><div class="screen">
+      <div class="appbar">Lộ trình Ngày 1</div>
+      <div class="phone-card" style="border-left:5px solid var(--red)"><h5>⚠️ Packed Route</h5><p class="mini">Mật độ di chuyển đường đèo quá dày, có thể gây kiệt sức và mất an toàn.</p></div>
+      <div class="phone-card"><p class="mini"><b>08:30</b> Cổng trời Quản Bạ</p><p class="mini"><b>13:30</b> Dốc Thẩm Mã</p><p class="mini"><b>17:00</b> Mã Pí Lèng</p><p class="mini"><b>20:00</b> Chợ đêm Đồng Văn</p></div>
+      <div class="button" style="background:var(--red)">Giãn cách giúp tôi</div>
+    </div></div>
+    <div class="phone"><div class="screen">
+      <div class="appbar">Đã tối ưu</div>
+      <div class="phone-card" style="border-left:5px solid var(--green)"><h5>✓ Lịch trình mới</h5><p class="mini">Thêm thời gian nghỉ, dời điểm quá tải sang ngày sau.</p></div>
+      <div class="phone-card"><p class="mini"><b>10:30</b> Quản Bạ</p><p class="mini"><b>12:00</b> Nghỉ tại Yên Minh</p><p class="mini"><b>17:30</b> Check-in Đồng Văn</p></div>
+      <div class="button secondary">↩ Hoàn tác</div><div class="button">Chấp nhận lộ trình mới</div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="00 · Prototype Screen 5">
+  <div class="kicker">00 — Prototype screen</div>
+  <h2>Safety: low confidence và Act / Ask / Don’t Act</h2>
+  <div class="grid2">
+    <div class="card amber"><h4>Low confidence</h4><p>AI công khai dữ liệu quán ăn/homestay có thể cũ và đề xuất phương án an toàn hơn.</p><span class="tag amber">Dữ liệu 8 tháng trước</span><span class="tag green">Safer option</span></div>
+    <div class="card red"><h4>Act / Ask / Don’t Act</h4><p>AI có thể chuẩn bị bản nháp đặt phòng, nhưng không được tự thanh toán hoặc tự xác nhận giao dịch thay user.</p><span class="tag green">Act: buffer</span><span class="tag amber">Ask: mở trang nhà cung cấp</span><span class="tag red">Don’t Act: thanh toán</span></div>
+  </div>
+  <div class="note" style="margin-top:28px">Day 20 sẽ giữ các cơ chế an toàn này, nhưng sắp xếp lại flow để user thấy giá trị nhanh hơn.</div>
+</section>
+
+<section class="slide" data-title="01 · Use Case">
+  <div class="kicker">01 — Customer Retention Canvas</div>
+  <h2>Use case chính: Hà Giang 3N2Đ an toàn và có kiểm soát</h2>
+  <div class="quote">“Tôi muốn đi Hà Giang 3 ngày 2 đêm nhưng sợ tự lên plan bị quá dày, dữ liệu homestay/quán ăn đã cũ, hoặc phải chạy đèo ban đêm không an toàn.”</div>
+  <div class="grid3" style="margin-top:26px"><div class="card"><h4>Thông tin rời rạc</h4><p>Google, TikTok, Facebook group, review và Booking/Agoda nằm ở nhiều nơi.</p></div><div class="card"><h4>Lịch trình dễ quá tải</h4><p>User muốn đi nhiều điểm nhưng khó ước lượng thời gian đường đèo.</p></div><div class="card"><h4>Dữ liệu không chắc chắn</h4><p>Giờ mở cửa, giá phòng, quán ăn có thể thay đổi theo mùa.</p></div></div>
+</section>
+
+<section class="slide" data-title="01 · Canvas">
+  <div class="kicker">01 — Customer Retention Canvas</div>
+  <h2>Canvas cho TripPilot Hà Giang</h2>
+  <table><tr><th>Thành phần</th><th>Câu trả lời</th></tr><tr><td><b>The Problem</b></td><td>User mất thời gian tự tìm lịch trình, homestay, quán ăn, cung đường; lo lịch trình quá dày hoặc dữ liệu cũ.</td></tr><tr><td><b>The Persona</b></td><td>Người trẻ 20–35 tuổi, thích du lịch tự túc/phượt nhóm nhỏ, ít kinh nghiệm đi Hà Giang.</td></tr><tr><td><b>Anti-persona</b></td><td>Tour guide, người đã đi nhiều lần, người mua tour trọn gói.</td></tr><tr><td><b>The Why</b></td><td>Tiết kiệm thời gian, giảm rủi ro đường đèo, tự tin chốt kế hoạch.</td></tr><tr><td><b>Alternative</b></td><td>Google, TikTok, Facebook group, hỏi bạn bè, Notes/Google Sheet, Booking/Agoda.</td></tr><tr><td><b>Frequency</b></td><td><b>Không phải daily.</b> Theo chuyến đi/mùa du lịch; weekly trong 1–3 tuần trước chuyến đi.</td></tr></table>
+</section>
+
+<section class="slide" data-title="02 · Core Action">
+  <div class="kicker">02 — Core Action & Active User</div>
+  <h2>Core action: chấp nhận hoặc lưu itinerary</h2>
+  <div class="grid2"><div class="card soft"><h4>Core job</h4><p>Giúp user có lịch trình Hà Giang 3N2Đ an toàn, hợp ngân sách, không quá tải và có thể kiểm soát quyết định quan trọng.</p></div><div class="card green"><h4>Core action</h4><p>User tạo và <b>chấp nhận/lưu</b> một lịch trình Hà Giang cá nhân hóa.</p></div></div>
+  <div class="note" style="margin-top:24px">Active user = user chấp nhận, lưu hoặc chỉnh sửa ít nhất một itinerary trong tuần.</div>
+</section>
+
+<section class="slide" data-title="02 · Retention Metric">
+  <div class="kicker">02 — Retention Metric</div>
+  <h2>Weekly Return-to-Plan Retention</h2>
+  <div class="grid2"><div class="card"><h4>Natural frequency</h4><p>TripPilot không phải sản phẩm daily. User quay lại trong giai đoạn chuẩn bị chuyến đi để chỉnh, check, lưu hoặc chia sẻ plan.</p></div><div class="card soft"><h4>Metric chính</h4><div class="metric">Weekly Return-to-Plan Retention</div><p>Tỷ lệ user quay lại trong 7 ngày sau khi tạo plan đầu tiên.</p></div></div>
+  <div class="formula" style="margin-top:24px">Users returned to edit / check / save itinerary within 7 days<br>÷<br>Users who created first itinerary</div>
+</section>
+
+<section class="slide" data-title="03 · Current Journey">
+  <div class="kicker">03 — Onboarding → First Core Action</div>
+  <h2>Current-State Journey</h2>
+  <div class="flow"><span class="node">Landing</span><span class="arrow">→</span><span class="node">AI expectation</span><span class="arrow">→</span><span class="node">3 setup questions</span><span class="arrow">→</span><span class="node warn">Homestay explain</span><span class="arrow">→</span><span class="node">Route day 1</span><span class="arrow">→</span><span class="node good">Recovery</span><span class="arrow">→</span><span class="node core">Accept plan</span></div>
+  <div class="grid3" style="margin-top:34px"><div class="card"><h4>Entry point</h4><p>Landing / bắt đầu trải nghiệm.</p></div><div class="card"><h4>First core action</h4><p>User chấp nhận hoặc lưu lịch trình cá nhân hóa.</p></div><div class="card"><h4>Aha moment</h4><p>Lịch trình được giãn hợp lý, có buffer và có quyền undo.</p></div></div>
+</section>
+
+<section class="slide" data-title="03 · Friction Audit">
+  <div class="kicker">03 — Friction Audit</div>
+  <h2>Bước nào giữ, bước nào cần delay?</h2>
+  <table><tr><th>Bước</th><th>Nhãn</th><th>Lý do</th></tr><tr><td>Landing, xác nhận giới hạn AI</td><td><span class="tag green">Keep</span></td><td>Cần để user hiểu sản phẩm và rủi ro.</td></tr><tr><td>3 câu hỏi setup</td><td><span class="tag green">Keep</span></td><td>Minimum setup để cá nhân hóa itinerary.</td></tr><tr><td>Onboarding giải thích dài</td><td><span class="tag amber">Simplify</span></td><td>Quan trọng nhưng không nên kéo dài trước value.</td></tr><tr><td>Explainability homestay chi tiết</td><td><span class="tag amber">Delay</span></td><td>Nên xuất hiện sau khi user đã thấy full itinerary.</td></tr><tr><td>Packed Route Recovery</td><td><span class="tag green">Keep</span></td><td>Recovery đưa user quay lại core action.</td></tr></table>
+</section>
+
+<section class="slide" data-title="03 · Redesigned Flow">
+  <div class="kicker">03 — Redesigned Onboarding</div>
+  <h2>Đưa user tới full itinerary nhanh hơn</h2>
+  <div class="flow"><span class="node">Landing</span><span class="arrow">→</span><span class="node">Value proposition 60s</span><span class="arrow">→</span><span class="node">Short AI expectation</span><span class="arrow">→</span><span class="node">3 setup questions</span><span class="arrow">→</span><span class="node core">Full itinerary</span><span class="arrow">→</span><span class="node good">Save / accept / edit</span></div>
+  <div class="grid2" style="margin-top:34px"><div class="card red"><h4>Before</h4><p>10–12 bước · TTV khoảng 3–4 phút · nhiều giải thích trước value.</p></div><div class="card green"><h4>After</h4><p>6–7 bước · TTV khoảng 90 giây–2 phút · full itinerary xuất hiện sớm hơn.</p></div></div>
+</section>
+
+<section class="slide" data-title="04 · Measurement Ladder">
+  <div class="kicker">04 — Measurement Ladder</div>
+  <h2>Từ traffic tới value thật</h2>
+  <div class="flow"><span class="node">Visitor</span><span class="arrow">→</span><span class="node">Onboarding start</span><span class="arrow">→</span><span class="node">Activation</span><span class="arrow">→</span><span class="node core">Core action</span><span class="arrow">→</span><span class="node">Retention</span><span class="arrow">→</span><span class="node">Revenue</span></div>
+  <div class="grid3" style="margin-top:34px"><div class="card"><h4>Activation</h4><p>User tạo được itinerary đầu tiên.</p></div><div class="card green"><h4>Core action</h4><p>User chấp nhận/lưu lịch trình.</p></div><div class="card"><h4>Retention</h4><p>User quay lại chỉnh/check plan trong 7 ngày.</p></div></div>
+</section>
+
+<section class="slide" data-title="04 · North Star">
+  <div class="kicker">04 — North Star Metric</div>
+  <h2>North Star: lịch trình được chấp nhận/lưu mỗi tuần</h2>
+  <div class="card soft"><div class="metric">Số lịch trình Hà Giang cá nhân hóa được chấp nhận hoặc lưu mỗi tuần</div></div>
+  <div class="grid3" style="margin-top:24px"><div class="card"><h4>Activation Rate</h4><p>User tạo itinerary đầu tiên.</p></div><div class="card"><h4>Accept / Save Rate</h4><p>Itinerary đủ tốt để user chấp nhận/lưu.</p></div><div class="card"><h4>Recovery Success Rate</h4><p>AI sửa được plan lỗi/quá tải.</p></div></div>
+</section>
+
+<section class="slide" data-title="04 · Trade-off">
+  <div class="kicker">04 — Leading / Lagging & Trade-off</div>
+  <h2>Đo đúng value, không đo vanity metric</h2>
+  <div class="grid2"><div class="card green"><h4>Leading indicators</h4><p>Activation Rate, Accept/Save Rate, Recovery Success Rate.</p></div><div class="card"><h4>Lagging indicators</h4><p>Booking conversion, revenue, referral, user quay lại cho chuyến sau.</p></div></div>
+  <div class="card amber" style="margin-top:24px"><h4>Trade-off</h4><p>Thêm quá nhiều cảnh báo AI safety giúp an toàn hơn, nhưng có thể làm Time to Value dài hơn. Vì vậy cần giữ cảnh báo quan trọng và delay phần giải thích chi tiết.</p></div>
+</section>
+
+<section class="slide" data-title="05 · Nature Nurture">
+  <div class="kicker">05 — Nature vs Nurture</div>
+  <h2>Không tạo nhu cầu từ số 0</h2>
+  <table><tr><th>Nội dung</th><th>Câu trả lời</th></tr><tr><td><b>Natural frequency</b></td><td>Theo chuyến đi/mùa du lịch; weekly trong giai đoạn chuẩn bị.</td></tr><tr><td><b>Internal trigger</b></td><td>Lo lắng lịch trình có an toàn, dữ liệu có đúng, có quá tải không.</td></tr><tr><td><b>External trigger</b></td><td>Bạn bè rủ đi, kỳ nghỉ sắp tới, notification trước chuyến đi.</td></tr><tr><td><b>Nurture phù hợp</b></td><td>Nhắc kiểm tra thời tiết, đường đèo, homestay, checklist 3–7 ngày trước chuyến đi.</td></tr></table>
+</section>
+
+<section class="slide" data-title="05 · Hook Model">
+  <div class="kicker">05 — Hook Model</div>
+  <h2>Habit hợp lý: trip-planning habit</h2>
+  <div class="flow"><span class="node">Internal trigger</span><span class="arrow">→</span><span class="node">External reminder</span><span class="arrow">→</span><span class="node core">Open & edit plan</span><span class="arrow">→</span><span class="node good">Safer itinerary</span><span class="arrow">→</span><span class="node">Save data</span><span class="arrow">→</span><span class="node">Next trigger</span></div>
+  <div class="note" style="margin-top:30px">TripPilot không cần daily habit. Mục tiêu là: mỗi khi chuẩn bị đi du lịch, user nhớ quay lại để tạo/chỉnh/check itinerary.</div>
+</section>
+
+<section class="slide" data-title="05 · Hook Review">
+  <div class="kicker">05 — Hook Review</div>
+  <h2>Reward và investment phải phục vụ core action</h2>
+  <div class="grid3"><div class="card"><h4>Variable reward</h4><p><b>The Hunt:</b> tìm homestay/quán ăn/cung đường tốt.<br><b>The Self:</b> cảm giác đã kiểm soát chuyến đi.</p></div><div class="card"><h4>Investment</h4><p>User lưu ngày đi, ngân sách, phong cách, homestay và itinerary.</p></div><div class="card green"><h4>User impact</h4><p>Có lợi nếu nhắc đúng lúc, không spam và cho phép tắt nhắc nhở.</p></div></div>
+</section>
+
+<section class="slide" data-title="06 · Metric Definitions">
+  <div class="kicker">06 — Metric Tracking Requirement</div>
+  <h2>Metric được định nghĩa bằng event</h2>
+  <table><tr><th>Metric</th><th>Công thức</th><th>Event cần có</th></tr><tr><td>Activation Rate</td><td>itinerary_created / onboarding_started</td><td>onboarding_started, itinerary_created</td></tr><tr><td>Accept/Save Rate</td><td>accepted_or_saved / itinerary_created</td><td>itinerary_accepted, itinerary_saved</td></tr><tr><td>Recovery Success Rate</td><td>packed_route_recovered / packed_route_detected</td><td>packed_route_detected, packed_route_recovered</td></tr><tr><td>Return-to-edit Retention</td><td>users_returned_to_edit / activated_users</td><td>itinerary_reopened, itinerary_edited</td></tr></table>
+</section>
+
+<section class="slide" data-title="06 · Event Flow">
+  <div class="kicker">06 — Tracking Events</div>
+  <h2>Gắn event lên flow onboarding → core action</h2>
+  <div class="flow"><span class="node">onboarding_started</span><span class="arrow">→</span><span class="node">expectation_confirmed</span><span class="arrow">→</span><span class="node">preference_selected</span><span class="arrow">→</span><span class="node core">itinerary_created</span><span class="arrow">→</span><span class="node">packed_route_detected</span><span class="arrow">→</span><span class="node good">itinerary_accepted / saved</span></div>
+  <div class="grid2" style="margin-top:34px"><div class="card"><h4>Identity</h4><p>session_id hoặc user_id, timestamp, timezone, plan_id.</p></div><div class="card"><h4>Properties</h4><p>destination, days, budget, travel_style, risk_type, plan_version.</p></div></div>
+</section>
+
+<section class="slide" data-title="06 · Tracking Criteria">
+  <div class="kicker">06 — Acceptance Criteria</div>
+  <h2>Tiêu chí nghiệm thu tracking</h2>
+  <div class="grid2"><div class="card"><h4>Không ghi sai</h4><ul><li>Event chỉ ghi khi hành vi thật xảy ra.</li><li>Refresh không tạo event trùng.</li><li>Autosave không tính là save chủ động.</li></ul></div><div class="card"><h4>Đủ dữ liệu, không thu thập thừa</h4><ul><li>Có session_id/user_id, timestamp, timezone.</li><li>Có plan_id nếu liên quan itinerary.</li><li>Không thu thập thông tin thanh toán.</li></ul></div></div>
+</section>
+
+<section class="slide" data-title="07 · Demo Path">
+  <div class="kicker">07 — Demo Path</div>
+  <h2>Demo path 8 phút</h2>
+  <table><tr><th>Thời gian</th><th>Nội dung</th></tr><tr><td>0:00–1:00</td><td>Problem, Persona, Why, Alternative</td></tr><tr><td>1:00–1:50</td><td>Frequency, Core Action, Active User</td></tr><tr><td>1:50–2:40</td><td>Retention Metric và lý do không chọn DAU/D1</td></tr><tr><td>2:40–4:20</td><td>Current flow, friction audit, redesigned onboarding, TTV</td></tr><tr><td>4:20–5:15</td><td>Measurement Ladder, North Star, Input Metrics</td></tr><tr><td>5:15–6:20</td><td>Nature vs Nurture và Hook Model</td></tr><tr><td>6:20–7:15</td><td>Tracking Requirement</td></tr><tr><td>7:15–8:00</td><td>Before/After và thay đổi quan trọng nhất</td></tr></table>
+</section>
+
+<section class="slide" data-title="07 · Final Message">
+  <div class="kicker">07 — Kết luận</div>
+  <h2>Thông điệp chính</h2>
+  <div class="quote">TripPilot không đo value bằng số lượt mở app hằng ngày. Value thật là user quay lại để hoàn thiện lịch trình và chấp nhận/lưu plan trước chuyến đi.</div>
+  <div class="grid3" style="margin-top:28px"><div class="card"><h4>Use case đúng</h4><p>Hà Giang 3N2Đ an toàn, có kiểm soát.</p></div><div class="card"><h4>Metric đúng</h4><p>Weekly Return-to-Plan, không ép daily retention.</p></div><div class="card"><h4>Tracking đúng</h4><p>Đo onboarding → itinerary_created → accepted/saved → returned/edited.</p></div></div>
+</section>
+
+    <div class="footer"><div><button onclick="prevSlide()">← Trước</button> <button onclick="nextSlide()">Tiếp →</button></div><div class="count" id="counter"></div><div class="small muted">Phím ← / → để chuyển slide</div></div>
+  </main>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let idx=0;
+const toc=document.getElementById('toc');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.title||`Slide ${i+1}`;b.onclick=()=>go(i);toc.appendChild(b)});
+const tocBtns=[...toc.querySelectorAll('button')];
+function go(i){slides[idx].classList.remove('active');tocBtns[idx].classList.remove('active');idx=Math.max(0,Math.min(slides.length-1,i));slides[idx].classList.add('active');tocBtns[idx].classList.add('active');document.getElementById('counter').textContent=`Slide ${idx+1} / ${slides.length}`}
+function nextSlide(){go(idx+1)}function prevSlide(){go(idx-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nextSlide();if(e.key==='ArrowLeft')prevSlide()});go(0);
+</script>
+</body>
+</html>
